@@ -253,7 +253,13 @@ const Carousel = () => {
                       <span> {slide.tag} </span>
                     </div>
                   </div>
-                  <div className="slide-button">{slide.button}</div>
+                  <button
+                    type="button"
+                    className="slide-button"
+                    onClick={(e) => click(e, 'events', 'eventTimeline')}
+                  >
+                    {slide.button}
+                  </button>
                 </div>
               </div>
 

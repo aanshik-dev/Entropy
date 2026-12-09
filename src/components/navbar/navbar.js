@@ -1,19 +1,20 @@
-import { useRef } from 'react';
-import './navbar.css';
+import { useRef } from "react";
+import "./navbar.css";
 
-import { imgPath } from '../../utils/utilityFunctions'
-import { Icon } from '@iconify/react/dist/iconify.js';
-
-
+import { imgPath } from "../../utils/utilityFunctions";
+import { Icon } from "@iconify/react/dist/iconify.js";
 
 const Navbar = ({ activePage, switchPage }) => {
-
   const navItems = [
-    { name: 'Home', path: 'home', icon: 'typcn:home' },
-    { name: 'Events', path: 'events', icon: 'ep:list' },
-    { name: 'Sponsors', path: 'sponsors', icon: 'solar:hand-money-bold' },
-    { name: 'Team', path: 'team', icon: 'fluent:people-team-16-filled' },
-    { name: 'Contact Us', path: 'contacts', icon: 'icon-park-outline:customer' },
+    { name: "Home", path: "home", icon: "typcn:home" },
+    { name: "Events", path: "events", icon: "ep:list" },
+    { name: "Sponsors", path: "sponsors", icon: "solar:hand-money-bold" },
+    { name: "Team", path: "team", icon: "fluent:people-team-16-filled" },
+    {
+      name: "Contact Us",
+      path: "contacts",
+      icon: "icon-park-outline:customer",
+    },
   ];
 
   const dim = useRef(null);
@@ -22,15 +23,15 @@ const Navbar = ({ activePage, switchPage }) => {
 
   const toggleSidebar = (t1, t2, t3) => {
     setTimeout(() => {
-      dim.current.classList.toggle('dim-show');
-    }, t1)
+      dim.current.classList.toggle("dim-show");
+    }, t1);
     setTimeout(() => {
-      sideBar.current.classList.toggle('nav-show');
-    }, t2)
+      sideBar.current.classList.toggle("nav-show");
+    }, t2);
     setTimeout(() => {
-      iBurger.current.classList.toggle('burger-click');
-    }, t3)
-  }
+      iBurger.current.classList.toggle("burger-click");
+    }, t3);
+  };
 
   const click = (e, page, sectionId = null) => {
     e.preventDefault();
@@ -38,26 +39,24 @@ const Navbar = ({ activePage, switchPage }) => {
     if (sectionId) {
       setTimeout(() => {
         const section = document.getElementById(sectionId);
-        if (section) section.scrollIntoView({ behavior: 'smooth' });
+        if (section) section.scrollIntoView({ behavior: "smooth" });
       }, 50);
     } else {
       setTimeout(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 50)
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 50);
     }
   };
 
-
   return (
-    <nav className='navbar'>
+    <nav className="navbar">
       <div className="desktopNav">
-
         <div className="navBox">
           <div className="navLeft">
             <div className="logo">
-              <img src={imgPath("Entropy.webp")} alt="SBI Logo" />
+              <img src={imgPath("Entropy.webp")} alt="Entropy 2025 Logo" />
             </div>
-            <div className='logoText'>
+            <div className="logoText">
               <span className="entropyTitle">Entropy</span>
               <span className="year-title">2025</span>
             </div>
@@ -70,7 +69,7 @@ const Navbar = ({ activePage, switchPage }) => {
                 <a
                   key={item.name}
                   href={`#${item.path}`}
-                  className={`page-link ${activePage === item.path ? 'navActive' : 'navHover'}`}
+                  className={`page-link ${activePage === item.path ? "navActive" : "navHover"}`}
                   onClick={(e) => {
                     e.preventDefault();
                     switchPage(item.path);
@@ -82,36 +81,60 @@ const Navbar = ({ activePage, switchPage }) => {
             </div>
             <div className="filler"></div>
 
-            <div onClick={(e) => click(e, 'events', 'eventTimeline')} className="navButton">Register</div>
+            <div
+              onClick={(e) => click(e, "events", "eventTimeline")}
+              className="navButton"
+            >
+              Register
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="burger" onClick={(e) => {
-        e.stopPropagation();
-        toggleSidebar(300, 300, 0);
-      }}> <span>
-          <Icon icon="duo-icons:app-dots" ref={iBurger} className='burgerIcon' />
+      <div
+        className="burger"
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleSidebar(300, 300, 0);
+        }}
+      >
+        {" "}
+        <span>
+          <Icon
+            icon="duo-icons:app-dots"
+            ref={iBurger}
+            className="burgerIcon"
+          />
         </span>
       </div>
 
-      <div className="phoneNav" ref={dim} onClick={(e) => {
-        e.stopPropagation();
-        toggleSidebar(200, 0, 300);
-      }}>
-
-        <div className="sidebar" ref={sideBar} onClick={(e) => e.stopPropagation()}>
-          <div className="phClose" onClick={(e) => {
-            e.stopPropagation();
-            toggleSidebar(200, 0, 300);
-          }}>
+      <div
+        className="phoneNav"
+        ref={dim}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggleSidebar(200, 0, 300);
+        }}
+      >
+        <div
+          className="sidebar"
+          ref={sideBar}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div
+            className="phClose"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleSidebar(200, 0, 300);
+            }}
+          >
             <Icon icon="mingcute:close-fill" />
           </div>
 
           <div className="phHeader">
             <div className="phTitle">
               <div className="phLogo">
-                <img src={imgPath("Entropy.webp")} alt="SBI Logo" />
+                <img src={imgPath("Entropy.webp")} alt="Entropy 2025 Logo" />
               </div>
               <div className="phEntropy">
                 Entropy<span>2025</span>
@@ -121,8 +144,12 @@ const Navbar = ({ activePage, switchPage }) => {
               <div className="phTag">Tech Fest</div>
               <div className="phDates">October 25-26, 2025</div>
             </div>
-            <div onClick={(e) => click(e, 'events', 'eventTimeline')} className="navButton phBtn">Register</div>
-
+            <div
+              onClick={(e) => click(e, "events", "eventTimeline")}
+              className="navButton phBtn"
+            >
+              Register
+            </div>
           </div>
 
           <div className="phTab">
@@ -132,7 +159,10 @@ const Navbar = ({ activePage, switchPage }) => {
                 <a
                   key={item.name}
                   href={`#${item.path}`}
-                  className={"phLink " + (activePage === item.path ? "phActive" : "phHover")}
+                  className={
+                    "phLink " +
+                    (activePage === item.path ? "phActive" : "phHover")
+                  }
                   onClick={(e) => {
                     e.preventDefault();
                     switchPage(item.path);
@@ -147,23 +177,32 @@ const Navbar = ({ activePage, switchPage }) => {
             <div className="phHead">Social</div>
 
             <div className="phSocial">
-              <a href="https://www.instagram.com/entropy_iiitg/" target='_blank' rel='noopener noreferrer'>
+              <a
+                href="https://www.instagram.com/entropy_iiitg/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Icon icon="simple-icons:instagram" />
               </a>
-              <a href="https://www.linkedin.com/company/entropy-iiit-guwahati/" target='_blank' rel='noopener noreferrer'>
+              <a
+                href="https://www.linkedin.com/company/entropy-iiit-guwahati/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Icon icon="simple-icons:linkedin" />
               </a>
-              <a href="https://www.facebook.com/iiitghy" target='_blank' rel='noopener noreferrer'>
+              <a
+                href="https://www.facebook.com/iiitghy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Icon icon="simple-icons:facebook" />
               </a>
             </div>
-
           </div>
-
         </div>
-
       </div>
-    </nav >
+    </nav>
   );
 };
 

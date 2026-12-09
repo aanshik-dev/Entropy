@@ -4,25 +4,32 @@
 
 .h-hero-content {
   width: 100%;
+  min-height: calc(100vh - 68px);
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  overflow: hidden;
 }
 
 .h-hero-mask {
-  z-index: -10;
+  z-index: 0;
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   height: 100%;
   width: 100%;
-  -webkit-mask-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.7));
-  mask-image: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.7));
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  opacity: 0.75;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 85% at 50% 45%,
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 85% at 50% 45%,
+    #000 35%,
+    transparent 100%
+  );
 }
 
 #tsparticles {
@@ -32,8 +39,9 @@
 
 .h-hero {
   width: 100%;
-  padding: 60px var(--section-margin);
-  transition: all 0.2s ease;
+  padding: 48px var(--section-margin) 64px;
+  position: relative;
+  z-index: 2;
 }
 
 .h-hero-wrapper {
@@ -41,11 +49,43 @@
   width: 100%;
   justify-content: space-between;
   align-items: center;
+  gap: clamp(28px, 4vw, 64px);
 }
 
 .h-hero-title {
+  flex: 1 1 520px;
+  max-width: 630px;
   position: relative;
   z-index: 5;
+}
+
+.h-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  margin-bottom: 22px;
+  /* border-radius: 999px; */
+  /* transform: skew(-20deg); */
+  clip-path: polygon(0% 0%, 95% 0%, 100% 100%, 0% 100%);
+  background: rgba(140, 0, 255, 0.14);
+  /* border: 1px solid rgba(174, 34, 255, 0.35); */
+  backdrop-filter: blur(8px);
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  padding-right: 25px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e4c1ff;
+}
+
+.h-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 10px #ffd700;
 }
 
 .h-title-wrap {
@@ -53,62 +93,116 @@
   flex-direction: column;
 }
 
-.h-title-text, .h-title-year {
-  font-size: clamp(3rem, 7.5vw, 5.7rem);
-  font-weight: 700;
+.h-title-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.h-title-text {
+  font-size: clamp(3rem, 6.2vw, 5.1rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
   color: #ffffff;
-  font-family: 'Lexend Exa', 'Maven Pro', sans-serif;
-  margin: 0px;
-  padding: 0px;
+  font-family: "Lexend Exa", "Maven Pro", sans-serif;
+  margin: 0;
+  padding: 0;
   text-wrap: nowrap;
 }
 
-
-.h-hero-tagline {
-  height: 6vmax;
-  color: #ffffff;
-  font-size: clamp(1rem, 2vw, 3rem);
-  font-family: 'Maven Pro', 'Inter', sans-serif;
-  font-weight: 600;
-  margin: 10px 5px;
-  text-transform: uppercase;
-  transition: all 0.2s ease;
+.h-title-subrow {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.h-title-year {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.12em;
+  font-family: "Lexend Exa", "Maven Pro", sans-serif;
+  color: #d88bff;
+  /* text-shadow: 0 0 28px rgba(153, 37, 220, 0.45); */
+}
+
+.h-edition-pill {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.92);
+  padding: 5px 12px;
+  /* border-radius: 6px; */
+  background: rgba(255, 217, 0, 0.149);
+  /* border: 1px solid rgba(255, 215, 0, 0.3); */
+  padding-right: 20px;
+  clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+
+.h-hero-tagline {
+  min-height: 34px;
+  color: #fff;
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-family: "Maven Pro", "Inter", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin: 20px 0px 10px;
+  display: flex;
+  text-transform: uppercase;
+  align-items: center;
+  overflow: hidden;
+}
+
+.h-hero-des-wrap {
+  max-width: 54ch;
 }
 
 .h-hero-des {
-  color: #ffffffc7;
-  font-size: clamp(1rem, 1.4vw, 2rem);
-  font-family: 'League Spartan', 'Inter', sant-serif;
-  line-height: 150%;
-  font-weight: 300;
-  padding: 10px 5px;
+  color: #ffffffb4;
+  font-size: clamp(0.98rem, 1.12vw, 1.125rem);
+  font-family: "League Spartan", "Inter", sans-serif;
+  line-height: 1.68;
   text-transform: uppercase;
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
 }
 
 .h-hero-btns {
   display: flex;
-  gap: 30px;
-  padding-top: 20px;
-  transition: all 0.2s ease;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 28px;
 }
 
 .h-regBtn {
-  padding: 10px 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
   position: relative;
   color: #00000000;
-  font-size: 18px;
+  /* font-size: 18px; */
+  font-size: 14px;
+  /* font-weight: 600; */
   font-weight: 400;
   border: none;
-  font-family: 'Nunito Sans', 'Maven Pro', sans-serif;
+  /* font-family: "Inter", "Nunito Sans", sans-serif; */
+  font-family: "Nunito Sans", "Maven Pro", sans-serif;
   text-transform: uppercase;
   background-image: linear-gradient(90deg, #8c00ff, #3e0077);
   border-radius: 12px;
   cursor: pointer;
   overflow: hidden;
   transition: all 0.3s ease;
+  letter-spacing: 0.06em;
   text-wrap: nowrap;
+  gap: 8px;
 }
 
 .h-regBtn::before {
@@ -142,17 +236,26 @@
   left: 110%;
 }
 
-.h-regBtn:hover {
-  transform: scale(1.03);
+.h-btn-icon {
+  font-size: 17px;
+  transition: transform 0.2s ease;
+}
+
+.h-regBtn:hover .h-btn-icon {
+  transform: translate(2px, -2px);
 }
 
 .h-eventBtn {
-  padding: 10px 25px;
-  color: #FFFFFF;
-  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 0.06em;
   font-weight: 400;
-  border: 2px solid #8C00ff;
-  font-family: 'Nunito Sans', 'Maven Pro', sans-serif;
+  border: 1px solid #8c00ff;
+  font-family: "Nunito Sans", "Maven Pro", sans-serif;
   text-transform: uppercase;
   background: none;
   border-radius: 12px;
@@ -167,8 +270,9 @@
   transform: scale(1.02);
 }
 
-.h-eventBtn::after, .h-eventBtn::before {
-  background: linear-gradient(90deg, #8C00ff, #320055);
+.h-eventBtn::after,
+.h-eventBtn::before {
+  background: linear-gradient(90deg, #8c00ff, #320055);
   content: "";
   position: absolute;
   top: 0%;
@@ -182,7 +286,7 @@
 }
 
 .h-eventBtn::after {
-  background: linear-gradient(-90deg, #8C00ff, #320055);
+  background: linear-gradient(-90deg, #8c00ff, #320055);
   z-index: -5;
   transform: translate(70%, 50%);
 }
@@ -196,98 +300,119 @@
 }
 
 .h-hero-updates {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  padding: 30px 5px;
+  gap: 12px;
+  margin-top: 26px;
 }
 
 .h-hero-live {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 16px;
-  font-weight: 400;
-  font-family: 'Nunito Sans', 'Maven Pro', sans-serif;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-family: "Inter", "Nunito Sans", sans-serif;
   text-transform: uppercase;
-  transition: all 0.2s ease;
 }
 
 .blink {
-  height: 15px;
-  width: 15px;
-  background-color: #ff0088;
-  margin-right: 20px;
-  border-radius: 50%;
-  animation: glow 2s ease-in-out infinite;
-  box-shadow: 0px 0px 10px #ff0088;
-}
-
-@keyframes glow {
-  0% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.1;
-  }
-
-  100% {
-    opacity: 1;
-  }
-}
-
-
-.h-hero-anime>img {
-  height: 35vw;
-  animation: Float 4s ease-in-out infinite;
-  transform: translateY(-20px);
-  transition: all 0.2s ease;
-  z-index: -10;
   position: relative;
+  height: 9px;
+  width: 9px;
+  background-color: #ff1e96;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff1e96;
 }
 
+.blink::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 30, 150, 0.7);
+  animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
 
-@keyframes Float {
+@keyframes pulseRing {
   0% {
-    transform: translatey(20px) scale(1);
+    transform: scale(0.7);
+    opacity: 0.9;
   }
-
-  50% {
-    transform: translatey(-10px) scale(1.05);
-  }
-
   100% {
-    transform: translatey(20px) scale(1);
+    transform: scale(1.9);
+    opacity: 0;
   }
 }
 
+.h-hero-anime {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Stats Strip */
 .stats {
   width: 100%;
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   color: #ffffff;
-  justify-content: space-around;
-  align-items: center;
-  margin: 40px 0px 50px;
-  flex-wrap: wrap;
+  margin: 48px 0px 64px;
+  padding: 26px 16px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(42, 4, 68, 0.58),
+    rgba(19, 2, 32, 0.75)
+  );
+  border: 1px solid rgba(174, 34, 255, 0.24);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
 }
 
 .stat {
   text-align: center;
+  padding: 8px 16px;
+  position: relative;
+}
+
+.stat:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 18%;
+  height: 64%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(174, 34, 255, 0.35),
+    transparent
+  );
 }
 
 .stat-value {
-  font-family: 'Baloo 2', 'Anybody', sans-serif;
+  font-family: "Lexend Exa", "Anybody", sans-serif;
   text-align: center;
-  font-size: 50px;
-  font-weight: 800;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(174, 34, 255, 0.4);
 }
 
 .stat-tag {
-  font-family: 'blinker', 'Anybody', sans-serif;
+  font-family: "Inter", "Maven Pro", sans-serif;
   text-align: center;
-  font-size: 25px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.62);
   text-transform: uppercase;
-  margin: 5px 0px;
+  margin-top: 8px;
 }
 
 .home-carousel {
@@ -306,99 +431,97 @@
   padding: 0px var(--section-margin);
 }
 
-
-@media (max-width: 1200px) {
-
-  .h-hero-btns {
-    gap: 20px;
+@media (max-width: 1100px) {
+  .h-hero {
+    padding: 40px var(--section-margin) 52px;
   }
 
-  .h-regBtn, .h-eventBtn {
-    font-size: 16px;
-    padding: 8px 18px;
-  }
-
-  .h-regBtn::after {
-    padding: 5px 20px;
-  }
-
-  .h-hero-live {
-    font-size: 14px;
-  }
-
-  .blink {
-    height: 10px;
-    width: 10px;
+  .h-hero-wrapper {
+    gap: 28px;
   }
 }
 
-@media (max-width: 992px) {
-
-  .h-hero-anime>img {
-    height: 38vw;
+@media (max-width: 900px) {
+  .h-hero-content {
+    min-height: auto;
   }
-
-  .stat-value {
-    font-size: 40px;
-  }
-
-  .stat-tag {
-    font-size: 20px;
-  }
-}
-
-
-@media (max-width: 768px) {
 
   .h-hero {
-    padding: 70px 7vw 50px;
+    padding: 48px var(--section-margin) 44px;
   }
 
   .h-hero-wrapper {
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
+    gap: 32px;
+  }
+
+  .h-hero-title {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
   }
 
   .h-hero-anime {
-    position: absolute;
-    align-self: flex-end;
-    opacity: 0.2;
+    width: 100%;
   }
 
-  .h-hero-anime>img {
-    height: 50vw;
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 0px;
+    padding: 22px 12px;
   }
 
-  .h-hero-btns {
-    gap: 15px;
+  .stat:nth-child(2)::after {
+    display: none;
   }
-
-  .h-regBtn, .h-eventBtn {
-    font-size: 14px;
-    padding: 5px 10px;
-  }
-
-
 }
 
 @media (max-width: 480px) {
-  .stats {
-    margin: 30px 0px 60px;
-    gap: 10px 0px;
+  .h-hero {
+    padding: 36px 18px 36px;
   }
 
-  .stat {
-    flex: 1 1 45%;
+  .h-hero-badge {
+    font-size: 11px;
+    padding: 6px 12px;
+    margin-bottom: 16px;
+  }
+
+  .h-title-text {
+    font-size: 2.65rem;
+  }
+
+  .h-title-year {
+    font-size: 1.85rem;
+  }
+
+  .h-hero-tagline {
+    font-size: 1rem;
+    margin: 16px 0px 8px;
+  }
+
+  .h-hero-btns {
+    gap: 12px;
+    padding-top: 22px;
+  }
+
+  .h-regBtn,
+  .h-eventBtn {
+    font-size: 13px;
+    padding: 11px 20px;
+  }
+
+  .stats {
+    margin: 32px 0px 44px;
+    padding: 18px 10px;
   }
 
   .stat-value {
-    font-size: 35px;
-    font-weight: 700;
+    font-size: 1.85rem;
   }
 
   .stat-tag {
-    font-size: 20px;
-    margin-top: -5px;
+    font-size: 11px;
   }
 }

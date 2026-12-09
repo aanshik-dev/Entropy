@@ -1,51 +1,40 @@
 import React, { useState, useEffect } from "react";
 
-export default function AnimatedText({ texts, intervalTime = 4000, animDuration = 500 }) {
+export default function AnimatedText({ texts, intervalTime = 4000, animDuration = 400 }) {
   const [index, setIndex] = useState(0);
-  const [style, setStyle] = useState({
-    opacity: 0,
-    transform: "translateY(50%)",
-    transition: `opacity ${animDuration}ms ease, transform ${animDuration}ms ease`,
-  });
+  const [phase, setPhase] = useState("in");
 
   useEffect(() => {
-    let timeoutFadeIn, timeoutFadeOut, interval;
+    if (!texts || texts.length <= 1) return;
 
-    const animate = () => {
-      // Fade In
-      setStyle({
-        opacity: 1,
-        transform: "translateY(0%)",
-        transition: `opacity ${animDuration}ms ease, transform ${animDuration}ms ease`,
-      });
+    let fadeOutTimer;
+    let switchTimer;
 
-      // Fade Out before change
-      timeoutFadeOut = setTimeout(() => {
-        setStyle({
-          opacity: 0,
-          transform: "translateY(50%)",
-          transition: `opacity ${animDuration}ms ease, transform ${animDuration}ms ease`,
-        });
-      }, intervalTime - animDuration); // start fading out before next text
+    const cycle = () => {
+      setPhase("in");
+      fadeOutTimer = setTimeout(() => {
+        setPhase("out");
+      }, Math.max(800, intervalTime - animDuration));
+
+      switchTimer = setTimeout(() => {
+        setIndex((prev) => (prev + 1) % texts.length);
+      }, intervalTime);
     };
 
-    animate(); // First animation
-
-    interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % texts.length);
-      animate();
-    }, intervalTime);
+    cycle();
 
     return () => {
-      clearInterval(interval);
-      clearTimeout(timeoutFadeIn);
-      clearTimeout(timeoutFadeOut);
+      clearTimeout(fadeOutTimer);
+      clearTimeout(switchTimer);
     };
-  }, [texts, intervalTime, animDuration]);
+  }, [index, texts, intervalTime, animDuration]);
 
-  return (
-    <div style={style}>
-      {texts[index]}
-    </div>
-  );
+  const style = {
+    opacity: phase === "in" ? 1 : 0,
+    transform: phase === "in" ? "translateY(0)" : "translateY(-10px)",
+    transition: `opacity ${animDuration}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${animDuration}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+    willChange: "opacity, transform",
+  };
+
+  return <div style={style}>{texts[index]}</div>;
 }

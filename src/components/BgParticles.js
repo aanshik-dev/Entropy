@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 
@@ -8,7 +8,8 @@ const ParticleBackground = () => {
 
   useEffect(() => {
     const computeParticles = () => {
-      const num = Math.floor(window.innerWidth * window.innerHeight / 5000);
+      const area = window.innerWidth * window.innerHeight;
+      const num = Math.min(75, Math.max(28, Math.floor(area / 22000)));
       setCount(num);
     };
     computeParticles();
@@ -26,7 +27,7 @@ const ParticleBackground = () => {
     return () => window.removeEventListener("resize", computeParticles);
   }, []);
 
-  const options = {
+  const options = useMemo(() => ({
     fullScreen: {
       enable: false,
       zIndex: 0
@@ -36,59 +37,48 @@ const ParticleBackground = () => {
         value: count,
         density: {
           enable: true,
-          area: 600
+          area: 900
         },
       },
-      collisions: {
-        enable: true
-      },
       color: {
-        value: ["#c05affff", "#8400ffff", "#f1d446ff"]
+        value: ["#c06bff", "#8c00ff", "#ff4db8", "#ffd700"]
       },
       shape: {
-        type: ["circle"]
+        type: "circle"
       },
       opacity: {
-        value: { min: 0.1, max: 0.3 },
-        random: true,
-        anim: {
+        value: { min: 0.18, max: 0.5 },
+        animation: {
           enable: true,
-          speed: 1,
-          opacity_min: 0.1,
+          speed: 0.6,
+          minimumValue: 0.12,
           sync: false
         }
       },
       size: {
-        value: { min: 5, max: 25 },
-        random: true,
-        anim: {
+        value: { min: 1.4, max: 3.8 },
+        animation: {
           enable: true,
-          speed: 2,
-          size_min: 0.1,
+          speed: 1.2,
+          minimumValue: 1,
           sync: false
         }
       },
       links: {
-        random: true,
         enable: true,
-        distance: 90,
-        color: ["#c500aeff", "#933affff", "#853affff"],
-        opacity: 0.8,
+        distance: 120,
+        color: "#9d4edd",
+        opacity: 0.22,
+        width: 1
       },
       move: {
         enable: true,
-        speed: 1,
-        direction: "left",
+        speed: 0.55,
+        direction: "none",
         random: true,
         straight: false,
-        outMode: "wrap",
-        bounds: {
-          enable: true,
-          mode: "wrap",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0
+        outModes: {
+          default: "out"
         }
       }
     },
@@ -96,43 +86,23 @@ const ParticleBackground = () => {
       events: {
         onHover: {
           enable: true,
-          mode: ["bubble"],
-          parallax: {
-            enable: true,
-            force: 100,
-            smooth: 50
-          }
-        },
-        onClick: {
-          enable: true,
-          mode: "push"
+          mode: "grab"
         },
         resize: true
       },
       modes: {
-        bubble: {
-          distance: 200,
-          size: 10,
-          duration: 2,
-          opacity: 0.8,
-          speed: 2
-        },
-        attract: {
-          enable: true
-        },
-        push: {
-          quantity: 1
-        },
-        repulse: {
-          distance: 200,
-          duration: 0.4
+        grab: {
+          distance: 140,
+          links: {
+            opacity: 0.45
+          }
         }
       }
     },
-    retina_detect: true,
-  };
+    detectRetina: true,
+  }), [count]);
 
-  if (!init) return <div></div>;
+  if (!init) return <div />;
 
   return (
     <Particles

@@ -1,0 +1,204 @@
+.quantum-core-stage {
+  position: relative;
+  width: min(470px, 42vw);
+  height: min(470px, 42vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.quantum-canvas-mount {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: grab;
+}
+
+.quantum-canvas-mount:active {
+  cursor: grabbing;
+}
+
+.quantum-canvas-mount canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Soft ambient glow matching the purple/magenta/gold theme */
+.quantum-aura {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 45% 45%,
+    rgba(151, 15, 255, 0.39),
+    rgba(181, 20, 255, 0.16) 45%,
+    rgba(17, 0, 28, 0) 72%
+  );
+  filter: blur(32px);
+  z-index: 0;
+  pointer-events: none;
+  animation: auraPulse 6s ease-in-out infinite;
+}
+
+/* Subtle calibrated outer orbital halo */
+.quantum-grid-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px dashed rgba(174, 34, 255, 0.22);
+  z-index: 1;
+  pointer-events: none;
+  animation: slowSpin 36s linear infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Minimal floating quantum telemetry chips */
+.quantum-hud {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 2, 34, 0.72);
+  border: 1px solid rgba(174, 34, 255, 0.32);
+  backdrop-filter: blur(10px);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.82);
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.quantum-hud-top {
+  top: 8%;
+  right: 4%;
+}
+
+.quantum-hud-bottom {
+  bottom: 8%;
+  left: 4%;
+}
+
+.hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd700;
+  box-shadow: 0 0 8px #ffd700;
+}
+
+.hud-mono {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, monospace;
+  color: #e7c6ff;
+}
+
+.hud-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+.hud-sep {
+  color: rgba(174, 34, 255, 0.8);
+}
+
+.hud-value {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+/* CSS fallback if WebGL is unavailable */
+.quantum-fallback {
+  position: relative;
+  width: 78%;
+  height: 78%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.q-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(174, 34, 255, 0.55);
+}
+
+.q-ring-1 {
+  transform: rotateX(65deg) rotateY(15deg);
+  animation: slowSpin 10s linear infinite;
+}
+
+.q-ring-2 {
+  inset: 10%;
+  border-color: rgba(255, 20, 147, 0.55);
+  transform: rotateX(65deg) rotateY(-45deg);
+  animation: slowSpin 14s linear infinite reverse;
+}
+
+.q-ring-3 {
+  inset: 20%;
+  border-color: rgba(255, 215, 0, 0.5);
+  transform: rotateY(70deg);
+  animation: slowSpin 8s linear infinite;
+}
+
+.q-nucleus {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e2a4ff, #8c00ff 55%, #2b0047);
+  box-shadow: 0 0 40px rgba(174, 34, 255, 0.8);
+}
+
+@media (max-width: 1100px) {
+  .quantum-core-stage {
+    width: min(400px, 42vw);
+    height: min(400px, 42vw);
+  }
+}
+
+@media (max-width: 900px) {
+  .quantum-core-stage {
+    width: min(360px, 78vw);
+    height: min(360px, 78vw);
+    margin: 12px auto 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .quantum-core-stage {
+    width: min(300px, 84vw);
+    height: min(300px, 84vw);
+  }
+
+  .quantum-hud {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+}

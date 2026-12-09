@@ -8,20 +8,20 @@ body {
 
 @keyframes appear {
   from {
-    opacity: 0.6;
-    scale: 0.9;
+    opacity: 0.85;
+    transform: translateY(16px);
   }
 
   to {
     opacity: 1;
-    scale: 1;
+    transform: translateY(0);
   }
 }
 
 .appear {
-  animation: appear ease-in-out;
+  animation: appear ease-out;
   animation-timeline: view();
-  animation-range: entry 0% cover 40%;
+  animation-range: entry 0% cover 30%;
 }
 
 
@@ -29,113 +29,146 @@ body {
   padding: 0px var(--section-margin);
   width: 100%;
   color: #ffffff;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
-  font-family: 'Nunito Sans', 'Maven Pro', sans-serif;
+  font-family: 'Inter', 'Maven Pro', sans-serif;
 }
 
 .main-title {
-  font-size: 30px;
-  font-weight: 600;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 700;
   width: 100%;
   text-transform: uppercase;
-  font-family: 'Anybody', 'Maven Pro', sans-serif;
-  letter-spacing: 1px;
-  color: #AF25FF;
+  font-family: 'Lexend Exa', 'Anybody', sans-serif;
+  letter-spacing: -0.02em;
+  color: #c259ff;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  margin: 70px 0px 35px;
+  margin: 88px 0px 36px;
 }
 
 .title-light {
   color: #ffffff;
-  margin: 0px 20px 0px 10px;
+  margin: 0px 24px 0px 12px;
 }
 
 .title-ruler {
   flex: 1;
-  height: 4px;
+  height: 2px;
   width: 100px;
   border-radius: 50px;
-  background: linear-gradient(45deg, #FF00E3, #AE22FF);
+  background: linear-gradient(90deg, rgba(255, 0, 227, 0.8), rgba(174, 34, 255, 0.45), transparent);
 }
 
 .h-des-textbox {
   border-radius: 20px;
-  background: linear-gradient(60deg, #49007a89, #1c002d9c);
+  background: linear-gradient(135deg, rgba(44, 4, 72, 0.72), rgba(18, 2, 30, 0.85));
+  border: 1px solid rgba(174, 34, 255, 0.25);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
   display: flex;
-  gap: 20px;
-  padding: 5px;
+  align-items: stretch;
+  gap: 32px;
+  padding: 14px;
 }
 
 .des-text {
-  width: 60%;
-  padding: 30px 0px 30px 30px;
+  width: 58%;
+  padding: 28px 12px 28px 28px;
 }
 
 .text-title {
-  font-size: 22px;
-  font-weight: 500;
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
   width: 100%;
-  color: rgba(255, 255, 255, 0.75);
-  text-transform: uppercase;
-  font-family: 'Maven Pro', 'Inter', sans-serif;
-  margin-bottom: 20px;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  font-family: 'Lexend Exa', 'Maven Pro', sans-serif;
+  margin-bottom: 18px;
 }
 
 .text-content {
-  font-size: 18px;
+  font-size: 16px;
+  line-height: 1.72;
   font-weight: 400;
   width: 100%;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: 'Maven Pro', sans-serif;
-  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.76);
+  font-family: 'Inter', 'Maven Pro', sans-serif;
+  margin-bottom: 28px;
 }
 
 .text-content>p {
-  margin: 15px 0px;
+  margin: 14px 0px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .feature {
   display: flex;
-  gap: 10px;
-  margin-bottom: 15px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(174, 34, 255, 0.18);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.feature:hover {
+  border-color: rgba(174, 34, 255, 0.45);
+  transform: translateY(-2px);
 }
 
 .feature-icon {
-  min-width: 50px;
-  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.28);
+  font-size: 18px;
   color: #FFD700;
-  padding-top: 6px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 
 .feature-data>h4 {
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   width: 100%;
-  color: #FF1493;
+  color: #ff4da6;
   text-transform: uppercase;
-  font-family: 'Maven Pro', 'Inter', sans-serif;
-  margin-bottom: 5px;
+  letter-spacing: 0.04em;
+  font-family: 'Inter', 'Maven Pro', sans-serif;
+  margin-bottom: 4px;
 }
 
 .feature-data>p {
-  font-size: 18px;
+  font-size: 14px;
+  line-height: 1.5;
   font-weight: 400;
   width: 100%;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: 'Maven Pro', sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Inter', 'Maven Pro', sans-serif;
 }
 
 .des-image {
-  width: 40%;
+  width: 42%;
+  min-height: 360px;
   background: url(../public/assets/TeamDes.jpg);
   background-size: cover;
   background-position: center;
-  border-radius: 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
 }
 
 .mid-heading {
@@ -257,12 +290,17 @@ section {
 
   .des-text {
     width: 100%;
-    padding: 10px 20px 20px 20px;
+    padding: 12px 16px 20px 16px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
   }
 
   .des-image {
     width: 100%;
-    height: 50vmax;
+    min-height: 260px;
+    height: 36vmax;
   }
 
   .feature-icon {
@@ -289,8 +327,8 @@ section {
   }
 
   .main-title {
-    font-size: 18px;
-    margin: 40px 0px 30px;
+    font-size: 22px;
+    margin: 48px 0px 24px;
   }
 
   .title-light {

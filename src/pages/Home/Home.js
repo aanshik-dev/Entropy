@@ -1,19 +1,21 @@
 import './Home.css';
-import { imgPath } from '../../utils/utilityFunctions'
+import { imgPath } from '../../utils/utilityFunctions';
 import { Icon } from '@iconify/react/dist/iconify.js';
 import TextUp from '../../components/TextUp';
 import CountUp from '../../components/CountUp';
 import SplitText from "../../components/SplitText";
 import BgParticles from '../../components/BgParticles';
+import QuantumCore from '../../components/QuantumCore/QuantumCore';
 
 import Hsponsors from '../../components/Hsponsors/Hsponsors';
 import Carousel from '../../components/Carousel/Carousel';
-// import HomeSpeakers from '../../components/HomeSpeakers/HomeSpeakers';
 import Merch from '../../components/Merch/Merch';
 
 const Home = () => {
-
-  const texts = ["Gear Up for IIITG’s Ultimate Tech Carnival ", "Where ideas converge, and entropy unfolds"];
+  const texts = [
+    "Gear up for IIITG’s ultimate tech carnival",
+    "Where ideas converge, and entropy unfolds"
+  ];
 
   const click = (e, page, sectionId = null) => {
     e.preventDefault();
@@ -26,68 +28,78 @@ const Home = () => {
     } else {
       setTimeout(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 50)
+      }, 50);
     }
   };
-
 
   return (
     <>
       <main className="home">
-
         <section className="h-hero-content">
           <div className="h-hero-mask">
             <BgParticles />
           </div>
+          <div aria-hidden="true" />
+
           <div className="h-hero">
             <div className="h-hero-wrapper">
               <div className="h-hero-title">
+                <div className="h-hero-badge">
+                  <span className="h-badge-dot" aria-hidden="true" />
+                  <span>Oct 25–26, 2025 | IIIT Guwahati</span>
+                </div>
+
                 <div className="h-title-wrap">
-                  <SplitText
-                    tag="h1"
-                    text="ENTROPY"
-                    className="h-title-text"
-                    delay={0}
-                    duration={0.6}
-                    ease="power3.out"
-                    splitType="chars"
-                    from={{ opacity: 0, y: 40 }}
-                    to={{ opacity: 1, y: 0 }}
-                    threshold={0.1}
-                    rootMargin="0px"
-                    textAlign="left"
-                    onLetterAnimationComplete={() => { }}
-                  />
-                  <SplitText
-                    tag="h1"
-                    text="2025"
-                    className="h-title-year"
-                    delay={100}
-                    duration={0.6}
-                    ease="power3.out"
-                    splitType="chars"
-                    from={{ opacity: 0, y: 40 }}
-                    to={{ opacity: 1, y: 0 }}
-                    threshold={0.1}
-                    rootMargin="0px"
-                    textAlign="left"
-                    onLetterAnimationComplete={() => { }}
-                  />
+                  <h1 className="h-title-heading">
+                    <SplitText
+                      tag="span"
+                      text="ENTROPY"
+                      className="h-title-text"
+                      delay={20}
+                      duration={0.65}
+                      ease="power3.out"
+                      splitType="chars"
+                      from={{ opacity: 0, y: 36 }}
+                      to={{ opacity: 1, y: 0 }}
+                      threshold={0.1}
+                      rootMargin="0px"
+                      textAlign="left"
+                      onLetterAnimationComplete={() => { }}
+                    />
+                    <span className="h-title-subrow">
+                      <SplitText
+                        tag="span"
+                        text="2025"
+                        className="h-title-year"
+                        delay={90}
+                        duration={0.65}
+                        ease="power3.out"
+                        splitType="chars"
+                        from={{ opacity: 0, y: 28 }}
+                        to={{ opacity: 1, y: 0 }}
+                        threshold={0.1}
+                        rootMargin="0px"
+                        textAlign="left"
+                        onLetterAnimationComplete={() => { }}
+                      />
+                      <span className="h-edition-pill">Quantum Edition</span>
+                    </span>
+                  </h1>
 
                   <div className="h-hero-tagline">
-                    <TextUp texts={texts} intervalTime={4000} animDuration={300} />
+                    <TextUp texts={texts} intervalTime={4000} animDuration={350} />
                   </div>
 
-                  <div>
+                  <div className="h-hero-des-wrap">
                     <SplitText
-                      tag="h1"
+                      tag="p"
                       text="IIITG's biggest tech fest of the year, packed with workshops, thrilling competitions, and exciting prizes."
                       className="h-hero-des"
-                      delay={50}
+                      delay={40}
                       duration={0.6}
                       ease="power3.out"
                       splitType="lines"
-                      from={{ opacity: 0, y: 40 }}
+                      from={{ opacity: 0, y: 24 }}
                       to={{ opacity: 1, y: 0 }}
                       threshold={0.1}
                       rootMargin="0px"
@@ -96,20 +108,35 @@ const Home = () => {
                     />
                   </div>
                 </div>
+
                 <div className="h-hero-btns">
-                  <button onClick={(e) => click(e, "events", "eventTimeline")} className='h-regBtn'>Register Now
+                  <button
+                    type="button"
+                    onClick={(e) => click(e, "events", "eventTimeline")}
+                    className="h-regBtn"
+                  >
+                    <span>Register Now</span>
+                    <Icon icon="lucide:arrow-up-right" className="h-btn-icon" />
                   </button>
-                  <button onClick={(e) => click(e, "events", "eventCarousel")} className="h-eventBtn">Explore Events</button>
+                  <button
+                    type="button"
+                    onClick={(e) => click(e, "events", "eventCarousel")}
+                    className="h-eventBtn"
+                  >
+                    <span>Explore Events</span>
+                  </button>
                 </div>
+
                 <div className="h-hero-updates">
-                  <div className="blink"></div>
+                  <div className="blink" aria-hidden="true" />
                   <div className="h-hero-live">
-                    Registration Live
+                    Registration Closed
                   </div>
                 </div>
               </div>
+
               <div className="h-hero-anime">
-                <img src={imgPath("Comp.png")} alt="SBI Logo" />
+                <QuantumCore />
               </div>
             </div>
           </div>
@@ -123,7 +150,6 @@ const Home = () => {
           </div>
 
           <div className="h-des-textbox">
-
             <div className="des-text">
               <h3 className="text-title">Entropy: A fusion of code, creativity, innovation, and competition.</h3>
 
@@ -146,37 +172,25 @@ const Home = () => {
                   </div>
                   <div className="feature-data">
                     <h4>Competitive Events</h4>
-                    <p>Challenge yourself in hackathons, coding competitions, and tech quizzes</p>
+                    <p>Challenge yourself in hackathons, coding battles, and tech quizzes.</p>
                   </div>
                 </div>
-                {/* <div className="feature">
-                  <div className="feature-icon">
-                    <Icon icon="fa-solid:atom" />
-                  </div>
-                  <div className="feature-data">
-                    <h4>Industry Workshops</h4>
-                    <p>Hands-on sessions with cutting-edge quantum computing platforms</p>
-                  </div>
-                </div> */}
                 <div className="feature">
                   <div className="feature-icon">
                     <Icon icon="zondicons:mic" />
                   </div>
                   <div className="feature-data">
                     <h4>Thought Leadership</h4>
-                    <p>Keynotes and panel discussions from industry pioneers</p>
+                    <p>Keynotes and panel discussions from industry pioneers.</p>
                   </div>
                 </div>
               </div>
-
             </div>
 
-            <div className="des-image" style={{ backgroundImage: `url(${imgPath("HomeDes.png")})` }}>
-            </div>
+            <div className="des-image" style={{ backgroundImage: `url(${imgPath("HomeDes.png")})` }} />
           </div>
 
           <div className="stats appear">
-
             <div className="stat">
               <div className="stat-value">
                 <CountUp
@@ -241,9 +255,7 @@ const Home = () => {
               </div>
             </div>
           </div>
-
         </section>
-
 
         <section className='home-carousel appear'>
           <div className="main-title">
@@ -257,8 +269,6 @@ const Home = () => {
           </div>
         </section>
 
-
-
         <section className='merch-section appear'>
           <div className="main-title">
             <span className='title-dark'>Grab</span>
@@ -268,23 +278,10 @@ const Home = () => {
           <div className="merch-container">
             <Merch />
           </div>
-
         </section>
 
-        {/* <section className='speaker-section'>
-          <div className="main-title appear" >
-            <span className='title-dark'>Visionary</span>
-            <span className='title-light'>Speaker</span>
-            <span className='title-ruler'></span>
-          </div>
-          <div className="speaker-container">
-            <HomeSpeakers />
-          </div>
-
-        </section> */}
-
         <section className='sponsors-section'>
-          <div className="main-title appear" >
+          <div className="main-title appear">
             <span className='title-dark'>Our</span>
             <span className='title-light'>Sponsors</span>
             <span className='title-ruler'></span>
@@ -292,12 +289,10 @@ const Home = () => {
           <div className="speaker-container">
             <Hsponsors />
           </div>
-
         </section>
-
-      </main >
+      </main>
     </>
-  )
-}
+  );
+};
 
-export default Home
+export default Home;
